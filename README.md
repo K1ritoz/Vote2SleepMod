@@ -1,8 +1,8 @@
 # Vote2Sleep
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
-[![Minecraft](https://img.shields.io/badge/minecraft-1.16--1.21.8-brightgreen.svg)](https://minecraft.net)
-[![Mod Loaders](https://img.shields.io/badge/loaders-Fabric%20%7C%20Forge%20%7C%20Quilt%20%7C%20NeoForge-orange.svg)](#compatibility)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.16--1.21.8-brightgreen.svg)](https://minecraft.net)
+[![Mod Loaders](https://img.shields.io/badge/Loaders-Fabric%20%7C%20Forge%20%7C%20Quilt%20%7C%20NeoForge-orange.svg)](#compatibility)
 
 A modern, cross-platform sleep voting mod for Minecraft that allows players to democratically skip the night or clear storms through a voting system.
 
@@ -117,7 +117,7 @@ World-specific settings are automatically managed through commands, but can be e
 
 ```json
 {
-  "minecraft:customWorldExample: {
+  "minecraft:customWorldExample": {
     "enabled": true,
     "votePercentage": 0.5,
     "minimumPlayers": 1,
