@@ -1,0 +1,59 @@
+plugins {
+    id 'maven-publish'
+    id 'fabric-loom' version '1.10-SNAPSHOT'
+}
+
+base {
+    archivesName = "${mod_id}-fabric-1.16"
+}
+
+repositories {
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+}
+
+dependencies {
+    // Minecraft e mappings
+    minecraft "com.mojang:minecraft:1.16.5"
+    mappings "net.fabricmc:yarn:1.16.5+build.10:v2"
+
+    // Loader e API
+    modImplementation "net.fabricmc:fabric-loader:0.17.2"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.42.0+1.16"
+
+    // Common module
+    implementation project(':common')
+}
+
+// Processa fabric.mod.json com as variáveis
+processResources {
+    from(project(':common').sourceSets.main.resources)
+
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', "1.16.5"
+    inputs.property 'fabric_loader_version', "0.17.2"
+    inputs.property 'fabric_api_version', "0.42.0+1.16"
+
+    filesMatching('fabric.mod.json') {
+        expand project.properties
+    }
+}
+
+jar {
+    from(project(':common').sourceSets.main.output)
+}
+
+tasks.withType(Jar) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            artifactId = "${mod_id}-fabric-${version}-1.16"
+            from components.java
+        }
+    }
+}

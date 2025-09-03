@@ -1,0 +1,80 @@
+plugins {
+    id 'maven-publish'
+    id 'fabric-loom' version '1.10-SNAPSHOT'
+}
+
+base {
+    archivesName = "${mod_id}-fabric-1.21"
+}
+
+repositories {
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    maven {
+        name = 'ParchmentMC'
+        url = 'https://maven.parchmentmc.org'
+    }
+}
+
+dependencies {
+    // Minecraft and mappings for 1.21.4
+    minecraft "com.mojang:minecraft:1.21.4"
+    mappings "net.fabricmc:yarn:1.21.4+build.8:v2"
+
+    // Loader and API for 1.21.4
+    modImplementation "net.fabricmc:fabric-loader:0.17.2"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.119.4+1.21.4"
+
+    // Common module
+    implementation project(':common')
+}
+
+// Process fabric.mod.json with variables
+processResources {
+    from(project(':common').sourceSets.main.resources)
+
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', "1.21.4"
+    inputs.property 'fabric_loader_version', "0.17.2"
+    inputs.property 'fabric_api_version', "0.119.4+1.21.4"
+
+    filesMatching('fabric.mod.json') {
+        expand project.properties
+    }
+}
+
+jar {
+    from(project(':common').sourceSets.main.output)
+}
+
+tasks.withType(Jar) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+java {
+    // Minecraft 1.21.4 requires Java 21 or higher
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+
+    withSourcesJar()
+    withJavadocJar()
+}
+
+loom {
+    // Enhanced configuration for 1.21
+    accessWidenerPath = file("src/main/resources/vote2sleep.accesswidener")
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            artifactId = "${mod_id}-fabric-${version}-1.21"
+            from components.java
+        }
+    }
+}
