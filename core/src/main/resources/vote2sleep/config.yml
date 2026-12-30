@@ -1,0 +1,206 @@
+# Vote2Sleep Configuration
+# A modern server-side sleep voting mod for Minecraft (Fabric / NeoForge / Forge)
+# Stored in config/vote2sleep/config.yml
+
+# Configuration version - Automatically managed, DO NOT MODIFY
+config-version: "4"
+
+# ===================================
+# GENERAL SETTINGS
+# ===================================
+settings:
+  # Language file to use (en, pt_br, de, es, fr, pl)
+  # You can also place custom messages_<lang>.yml files in config/vote2sleep/
+  language: "en"
+
+  # Percentage of online players required to skip night/storm (0.1 = 10%, 0.5 = 50%, etc.)
+  vote-percentage: 0.5
+
+  # Minimum number of players required to vote (regardless of percentage)
+  minimum-players: 1
+
+  # Maximum number of players required to vote (-1 for no limit)
+  maximum-players: -1
+
+  # Delay in seconds before skipping night/storm after requirements are met
+  skip-delay-seconds: 3
+
+  # Time in seconds before votes automatically expire
+  vote-timeout-seconds: 60
+
+  # Cooldown in seconds between casting votes per player (0 to disable)
+  # Prevents spamming /sleep or entering/leaving beds rapidly
+  vote-cooldown-seconds: 10
+
+  # Allow skipping storms during day time
+  allow-storm-skip: true
+
+  # Allow skipping night time
+  allow-night-skip: true
+
+  # Reset player phantom statistics when night is skipped
+  reset-statistics: true
+
+  # Heal players when night is skipped
+  heal-players: false
+
+  # Feed players when night is skipped
+  feed-players: false
+
+  # Clear weather when night/storm is skipped
+  clear-weather: true
+
+  # Allow players to start voting by interacting with beds
+  # If set to false, voting can only be started with commands (/sleep)
+  # If set to true, players can vote both by using beds and commands
+  bed-interaction: true
+
+# ===================================
+# DISPLAY SETTINGS
+# ===================================
+display:
+  # Boss bar settings
+  boss-bar:
+    enabled: true
+    color: "BLUE"  # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+    style: "SOLID"  # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+
+  # Title messages
+  titles:
+    enabled: true
+    fade-in: 10   # Ticks
+    stay: 70      # Ticks
+    fade-out: 20  # Ticks
+
+  # Sound effects
+  sounds:
+    enabled: true
+    vote-sound: "minecraft:block.note_block.chime"
+    skip-sound: "minecraft:entity.experience_orb.pickup"
+
+  # Action bar messages
+  actionbar:
+    enabled: true
+
+  # Make the vote-cast chat message clickable to run /sleep
+  clickable-vote-message: true
+
+# ===================================
+# EFFECTS SETTINGS
+# ===================================
+effects:
+  # Lightning effects when night is skipped (visual only)
+  # WARNING: Enabling this may still draw player attention; disabled by default
+  # NOTE: If the dawn effect is enabled, lightning-on-skip will not occur.
+  lightning-on-skip: false
+
+  # Chance of lightning effect per player (0.0 = 0%, 1.0 = 100%)
+  # Only used if lightning-on-skip is true
+  lightning-chance: 0.3
+
+  # Enable particle effects (like happy villager, end rod particles)
+  particle-effects: true
+
+# ===================================
+# ANIMATION SETTINGS
+# ===================================
+animation:
+  # Dawn animation when sleep voting succeeds
+  dawn:
+    # Enable dawn animation effect (only for night skip, not storm skip)
+    # When enabled, the dawn animation occurs and overrides the lightning-on-skip effect
+    enabled: false
+
+    # Total duration of the animation in seconds (1-30)
+    duration-seconds: 3
+
+    # Target time of day to reach when night is skipped (0 = sunrise, 1000 = morning)
+    target-time: 1000
+
+    # Easing curve for dawn progression: EASE_IN_OUT, EASE_IN, EASE_OUT, LINEAR
+    easing: "EASE_IN_OUT"
+
+    # Title messages during animation
+    title:
+      enabled: true
+
+    # Boss bar during animation
+    boss-bar:
+      enabled: true
+      color: "YELLOW"  # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+      style: "SOLID"   # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+
+    # Particle effects during animation
+    particles:
+      enabled: true
+      type: "ENCHANT"  # ENCHANT, END_ROD, FIREWORK, HAPPY_VILLAGER, etc.
+
+    # Sound effects during animation
+    sounds:
+      animation-sound: "minecraft:block.amethyst_block.chime"
+      final-sound: "minecraft:entity.experience_orb.pickup"
+
+# ===================================
+# AFK DETECTION SETTINGS
+# ===================================
+# AFK players are ignored when calculating required votes.
+afk-detection:
+  enabled: true
+
+  # If true, AFK players cannot start or cast a sleep vote.
+  prevent-afk-voting: true
+
+  # Vote2Sleep checks external mod hooks first. If none answer, it uses the internal detector below.
+  hooks:
+    enabled: true
+    scoreboard-tags: true
+    vanish-api: true
+
+  # Fallback detector used when hooks cannot determine the AFK state.
+  internal:
+    enabled: true
+    timeout-seconds: 300
+    track-look-movement: false
+
+# ===================================
+# ADVANCED SETTINGS
+# ===================================
+advanced:
+  # Database settings (for statistics tracking; requires SQLite JDBC driver on server classpath)
+  database:
+    enabled: false
+    type: "SQLITE"
+
+  # Enable debug mode (more verbose logging)
+  debug-mode: false
+
+  # Ignore NPCs and fake players (Forge/NeoForge/Fabric FakePlayer, scoreboard tag "NPC")
+  ignore-npcs: true
+
+  # Ignore vanished staff (scoreboard tag "vanished", supported Vanish mods)
+  ignore-vanished: true
+
+  # Game modes exempt from voting
+  exempt-gamemodes:
+    - "SPECTATOR"
+    - "CREATIVE"
+
+  # Permissions that exempt players from voting
+  exempt-permissions:
+    - "vote2sleep.exempt"
+
+# ===================================
+# WORLD SETTINGS
+# ===================================
+# World-specific settings are stored in config/vote2sleep/worlds.yml
+# Use /sleep enable and /sleep disable commands to manage worlds
+
+# ===================================
+# AUTO-UPDATE SYSTEM
+# ===================================
+# This configuration file uses an automatic update system:
+# - When you update the mod, new settings will be added automatically
+# - Your existing settings will always be preserved
+# - The config-version helps track what features are available
+# - A backup is created only when updates are actually needed
+# - Comments and structure are maintained during updates
