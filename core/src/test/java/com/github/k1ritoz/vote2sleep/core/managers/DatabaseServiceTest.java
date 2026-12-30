@@ -27,7 +27,7 @@ class DatabaseServiceTest {
         ConfigManager cfg = new ConfigManager(tempDir, Logger.getLogger("db-test"));
         cfg.load();
         Path cfgPath = tempDir.resolve("config.yml");
-        String content = Files.readString(cfgPath).replace("enabled: false\n    type: \"SQLITE\"", "enabled: true\n    type: \"SQLITE\"");
+        String content = Files.readString(cfgPath).replaceFirst("enabled:\\s*false(\\r?\\n\\s*type:\\s*\"SQLITE\")", "enabled: true$1");
         Files.writeString(cfgPath, content);
         cfg.reload();
 

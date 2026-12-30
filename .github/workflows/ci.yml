@@ -24,6 +24,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: |
           chmod +x gradlew && ./gradlew :core:test :core:shadowJar --no-daemon \
+            -Pvote2sleep.targets=none \
             -Dorg.gradle.jvmargs="-Xmx3G -XX:+UseParallelGC -Dfile.encoding=UTF-8" \
             -Dorg.gradle.workers.max=4 \
             -Porg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_25_X64
@@ -81,10 +82,20 @@ jobs:
       - name: Build JAR
         shell: pwsh
         run: |
-          .\gradlew.bat ":${{ matrix.target }}:build" --no-daemon `
-            "-Dorg.gradle.jvmargs=-Xmx5G -XX:+UseParallelGC -Dfile.encoding=UTF-8" `
-            "-Dorg.gradle.workers.max=4" `
-            "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64"
+          for ($attempt = 1; $attempt -le 2; $attempt++) {
+            .\gradlew.bat ":${{ matrix.target }}:build" --no-daemon `
+              "-Pvote2sleep.targets=${{ matrix.target }}" `
+              "-Dorg.gradle.jvmargs=-Xmx5G -XX:+UseParallelGC -Dfile.encoding=UTF-8" `
+              "-Dorg.gradle.workers.max=4" `
+              "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64"
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -lt 2) {
+              Write-Host "Build attempt $attempt failed, retrying in 15s..." -ForegroundColor Yellow
+              Start-Sleep -Seconds 15
+            } else {
+              exit $LASTEXITCODE
+            }
+          }
       - name: Collect JAR
         shell: pwsh
         run: |
