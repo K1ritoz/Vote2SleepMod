@@ -1,0 +1,140 @@
+# Vote2Sleep Messages - Português Brasileiro
+# Use & para códigos de cor, &#RRGGBB para hex, ou tags MiniMessage (no Paper/Purpur/Folia)
+# Placeholders disponíveis: {player}, {world}, {current}, {required}, {remaining}, {seconds}, {admin}
+
+# Versão das mensagens - Gerenciada automaticamente, NÃO MODIFICAR
+message-version: "4"
+
+# ===================================
+# MENSAGENS GERAIS
+# ===================================
+prefix: "&8[&bVote2Sleep&8] &r"
+
+# Mensagens de erro
+world-not-enabled: "&cVote2Sleep não está ativado neste mundo!"
+player-exempt: "&cVocê está isento da votação de sono!"
+player-afk: "&cVocê está marcado como AFK e foi excluído da votação de sono!"
+cannot-sleep-now: "&cVocê só pode votar para dormir durante a noite ou tempestades!"
+already-voted: "&cVocê já votou para dormir!"
+vote-cooldown: "&cVocê poderá votar novamente em &e{seconds} &csegundos!"
+no-permission: "&cVocê não tem permissão para usar este comando!"
+bed-interaction-disabled: "&cInteração com cama desabilitada! Use /sleep para votar."
+
+# Mensagens de votação
+vote-removed: "&aSeu voto para dormir foi removido!"
+not-voted: "&cVocê ainda não votou para dormir!"
+vote-cast: "&a{current}&7/&a{required} &7jogadores votaram para dormir! &8(&c{remaining} &7restantes)"
+vote-cast-hover: "&aClique para votar para dormir (&e/sleep&a)"
+vote-timeout: "&cA votação para dormir expirou! Todos os votos foram limpos."
+
+# Mensagens de pular
+skip-countdown: "&eA noite será pulada em &a{seconds} &esegundos..."
+storm-skip-countdown: "&eA tempestade será limpa em &a{seconds} &esegundos..."
+night-skipped: "&aA noite foi pulada! Bom dia, raio de sol! &f✨"
+storm-skipped: "&aA tempestade foi limpa! O sol está brilhando novamente! &e☀"
+force-skip-by-admin: "&e{admin} &aforçou a noite a ser pulada!"
+
+# Mensagens administrativas
+world-enabled: "&aVote2Sleep ativado para o mundo &e{world}&a!"
+world-disabled: "&cVote2Sleep desativado para o mundo &e{world}&c!"
+already-enabled: "&cVote2Sleep já está ativado neste mundo!"
+already-disabled: "&cVote2Sleep já está desativado neste mundo!"
+reload-success: "&aConfiguração do Vote2Sleep recarregada com sucesso!"
+votes-cancelled-by-admin: "&c{admin} &ecancelou todos os votos para dormir!"
+weather-cleared-votes-cancelled: "&eO tempo clareou! Os votos para dormir foram cancelados."
+
+# ===================================
+# MENSAGENS DE EXIBIÇÃO
+# ===================================
+# Boss bar
+boss-bar-title: "Votação de Sono: {current}/{required}"
+
+# Títulos
+skip-title: "&a&lNoite Pulada!"
+skip-subtitle: "&eBom dia, raio de sol! &f✨"
+storm-skip-title: "&a&lTempestade Limpa!"
+storm-skip-subtitle: "&eO sol está brilhando novamente! &e☀"
+
+# Action bar
+vote-cast-actionbar: "&a{player} &7votou para dormir! &8(&a{current}&7/&a{required}&8)"
+
+# ===================================
+# MENSAGENS DE ANIMAÇÃO DO AMANHECER
+# ===================================
+dawn-animation-title: "O tempo está fluindo..."
+dawn-animation-progress: "O amanhecer se aproxima... {progress}%"
+dawn-animation-start-title: "&e&lO Tempo Flui"
+dawn-animation-start-subtitle: "&7A noite desaparece..."
+dawn-animation-complete-title: "&a&lBom Dia!"
+dawn-animation-complete-subtitle: "&eO sol nasce! &f✨"
+dawn-animation-complete: "&eO amanhecer surge enquanto o tempo flui! Bom dia a todos! &f✨"
+dawn-animation-active: "&eA votação já foi concluída! Aguarde a animação do amanhecer."
+
+# ===================================
+# AJUDA DE COMANDOS
+# ===================================
+help:
+  header: "&b&l=== Ajuda do Vote2Sleep ==="
+  vote: "&e/sleep &7- Votar para pular noite ou tempestade"
+  unvote: "&e/sleep unvote &7- Remover seu voto de sono"
+  status: "&e/sleep status &7- Verificar status atual da votação"
+  enable: "&e/sleep enable &7- Ativar plugin no mundo atual"
+  disable: "&e/sleep disable &7- Desativar plugin no mundo atual"
+  reload: "&e/sleep reload &7- Recarregar configuração"
+  stats: "&e/sleep stats &7- Ver estatísticas do plugin"
+  cancel: "&e/sleep cancel &7- Cancelar votos atuais"
+  force: "&e/sleep force &7- Forçar pular noite/tempestade"
+  debug: "&e/sleep debug [jogador] &7- Ver diagnóstico de AFK/NPC/vanish e votação"
+  help: "&e/sleep help &7- Mostrar esta mensagem de ajuda"
+
+# ===================================
+# MENSAGENS DE STATUS
+# ===================================
+status:
+  header: "&b&l=== Status do Vote2Sleep ==="
+  world: "&7Mundo: &e{world}"
+  current-votes: "&7Votos Atuais: &a{current}&7/&a{required}"
+  you-voted: "&7Você Votou: {status}"
+  can-sleep: "&7Pode Dormir: {status}"
+  progress: "&7Progresso: &e{progress}%"
+
+# Valores de status
+status-yes: "&aSim"
+status-no: "&cNão"
+
+# ===================================
+# MENSAGENS DE ESTATÍSTICAS
+# ===================================
+stats:
+  header: "&b&l=== Estatísticas do Vote2Sleep ==="
+  plugin-version: "&7Versão do Plugin: &e{version}"
+  platform: "&7Plataforma: &e{platform}"
+  enabled-worlds: "&7Mundos Ativos: &e{count}"
+  server-tps: "&7TPS do Servidor: &e{tps}"
+  database-status: "&7Banco de Dados: {status}"
+
+# ===================================
+# DESCRIÇÕES DOS PLACEHOLDERS
+# ===================================
+# Estas não são exibidas no jogo, apenas para referência
+# {player} - Nome do jogador
+# {world} - Nome do mundo
+# {current} - Número atual de votos
+# {required} - Número necessário de votos
+# {remaining} - Votos restantes necessários
+# {seconds} - Segundos da contagem regressiva
+# {admin} - Nome do administrador
+# {status} - Status Sim/Não
+# {progress} - Percentual de progresso
+# {version} - Versão do plugin
+# {platform} - Plataforma do servidor
+# {count} - Contagem numérica
+# {tps} - TPS do servidor
+
+# ===================================
+# NOTAS DE ATUALIZAÇÃO
+# ===================================
+# - A message-version é gerenciada automaticamente pelo plugin
+# - Quando o plugin for atualizado, novas mensagens serão adicionadas automaticamente
+# - Suas mensagens personalizadas existentes serão preservadas durante as atualizações
+# - Um backup das suas mensagens antigas será criado durante as atualizações

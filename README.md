@@ -1,344 +1,134 @@
-# Vote2Sleep
+# Vote2SleepMod
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.16--1.21.8-brightgreen.svg)](https://minecraft.net)
-[![Mod Loaders](https://img.shields.io/badge/Loaders-Fabric%20%7C%20Forge%20%7C%20Quilt%20%7C%20NeoForge-orange.svg)](#compatibility)
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3.0-blue.svg)](LICENSE.txt)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.17.1%20--%2026.1.2-orange.svg)](https://minecraft.net)
+[![Loaders](https://img.shields.io/badge/Loaders-Fabric%20%7C%20NeoForge%20%7C%20Forge-brightgreen.svg)](#supported-versions)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Vote2Sleep-00AF5C?logo=modrinth&logoColor=white)](https://modrinth.com/mod/vote2sleep-mod)
+[![GitHub Release](https://img.shields.io/github/v/release/K1ritoz/Vote2SleepMod?label=Release)](https://github.com/K1ritoz/Vote2SleepMod/releases)
 
-A modern, cross-platform sleep voting mod for Minecraft that allows players to democratically skip the night or clear storms through a voting system.
+**Vote2SleepMod** is a 100% server-side, cross-loader, multi-version sleep voting mod for Minecraft servers — bringing full feature parity with the [Vote2Sleep](https://github.com/K1ritoz/Vote2Sleep) plugin to **Fabric**, **NeoForge**, and **Forge** from **1.17.1 through 26.1.2**.
 
-## ✨ Features
+Vanilla clients can join without installing the mod.
 
-- **🗳️ Democratic Sleep Voting**: Players can vote to skip night or clear storms
-- **🌍 Multi-World Support**: Enable/disable per world with individual settings
-- **📊 Visual Feedback**: Boss bars, titles, action bars, and particle effects
-- **⚡ Platform Agnostic**: Works on Fabric, Forge, Quilt, and NeoForge
-- **🔧 Highly Configurable**: Extensive configuration options
-- **🎯 Smart Requirements**: Configurable vote percentages and player minimums
-- **🎮 Admin Controls**: Force skip, cancel votes, and manage worlds
-- **🔊 Audio-Visual Effects**: Customizable sounds and particle effects
-- **⏱️ Vote Timeouts**: Automatic vote expiration
-- **🚫 Exemption System**: Exclude players by game mode or permission
+## Supported Versions
 
-## 🚀 Quick Start
+27 production JARs are built from a single shared `:core` module + [Stonecutter](https://stonecutter.kikugie.dev/) adapter:
 
-### Installation
+| Loader | Supported Minecraft Builds | Java |
+| --- | --- | --- |
+| **Fabric** *(also works on Quilt)* | `1.17.1`, `1.18.2`, `1.19.2`, `1.19.4`, `1.20.1`, `1.20.4`, `1.20.6`, `1.21.1`, `1.21.4`, `1.21.11`, `26.1.2` | 17 / 21 / 25 |
+| **NeoForge** | `1.20.4`, `1.20.6`, `1.21.1`, `1.21.4`, `1.21.11`, `26.1.2` | 17 / 21 / 25 |
+| **Forge** | `1.17.1`, `1.18.2`, `1.19.2`, `1.19.4`, `1.20.1`, `1.20.4`, `1.20.6`, `1.21.1`, `1.21.4`, `1.21.11` | 17 / 21 |
 
-1. **Download** the appropriate version for your mod loader from [Releases](https://github.com/K1ritoz/Vote2SleepMod/releases) or [Modrinth](https://modrinth.com/project/vote2sleep-mod)
-2. **Place** the mod file in your `mods` folder
-3. **Start** your server/client
-4. **Enable** Vote2Sleep in desired worlds using `/sleep enable`
+Each JAR is named `vote2sleep-<version>+<mc>-<loader>.jar` and declares compatible patch ranges in its metadata (`fabric.mod.json` / `META-INF/mods.toml` / `META-INF/neoforge.mods.toml`).
 
-### Basic Usage
+All **27 builds** are verified automatically on real dedicated servers (`-Dvote2sleep.selftest=true`) using [`scripts/verify-servers.ps1`](scripts/verify-servers.ps1) (27/27 passing).
 
-```bash
-# Vote to skip night or clear storm
-/sleep
+## Installation
 
-# Check voting status
-/sleep status
+1. Download the matching `vote2sleep-<version>+<mc>-<loader>.jar` from [Modrinth](https://modrinth.com/mod/vote2sleep-mod) or [GitHub Releases](https://github.com/K1ritoz/Vote2SleepMod/releases).
+2. Drop it into your server's `mods/` folder (**Fabric** servers also require [Fabric API](https://modrinth.com/mod/fabric-api)).
+3. Start the server — `minecraft:overworld` is enabled out of the box and configs are generated in `config/vote2sleep/`. Vanilla clients do not need to install the mod.
 
-# Enable in current world (admin)
-/sleep enable
+## Features
 
-# View help
-/sleep help
-```
+- **100% server-side**: No client installation required
+- **Night & storm voting**: Vote via beds or `/sleep` commands
+- **Per-world settings**: `minecraft:overworld` is enabled automatically on first install; enable/disable worlds and override vote percentage in `config/vote2sleep/worlds.yml`
+- **Rich displays**: BossBar progress, action bar, titles, sounds, particles, and clickable `/sleep` chat messages
+- **Smooth dawn animation**: Tick-by-tick monotonic `fullTime` progression with `LINEAR`, `EASE_IN`, `EASE_OUT`, and `EASE_IN_OUT` easing
+- **AFK, FakePlayer & vanish exclusion**: Detects Forge/NeoForge/Fabric `FakePlayer`, scoreboard tags (`NPC`, `vanished`, `afk`/`AFK`), **Melius Vanish** & **Vanishmod** APIs (reflection), plus internal inactivity timer refreshed by movement, chat, and commands
+- **YAML configuration with auto-update**: Comments preserved, backups created only when updating (`config/vote2sleep/backups/`)
+- **6 bundled languages**: `en`, `pt_br`, `de`, `es`, `fr`, `pl` (plus custom `messages_<lang>.yml` with English fallback)
+- **Rich text formatting**: Legacy `&` / `§`, hex `&#RRGGBB`, MiniMessage tags (`<red>`, `<#RRGGBB>`, `<bold>`, `<gradient:#hex1:#hex2>...</gradient>`)
+- **Optional SQLite stats**: Async skip & vote history (`config/vote2sleep/vote2sleep.db`) when SQLite JDBC is present on the server classpath
+- **Permissions**:
+  - Direct **LuckPerms** hook (Fabric, NeoForge, Forge) with safe retry if LuckPerms finishes booting later
+  - **Fabric Permissions API v0** support (FTB Ranks, Player Roles, etc. on Fabric)
+  - Native **Forge (`1.18.2+`) / NeoForge (`1.20.4+`) `PermissionAPI`** nodes registered via `PermissionGatherEvent.Nodes` (FTB Ranks, etc.)
+  - Full permission hierarchy: `vote2sleep.use` (default `true`), `vote2sleep.exempt` (default `false`), `vote2sleep.admin` / `vote2sleep.*` grant all admin commands, explicit node negation takes precedence over wildcards, OP level 2+ fallback when no permission mod is installed
+- **Developer API & events**: `PreSleepVoteEvent`, `SleepVoteEvent`, `SleepVoteRemovedEvent`, `PreNightSkipEvent`, `NightSkipEvent`
 
-## 📋 Commands
+## Commands
 
-| Command | Permission | Description                         |
-|---------|-----------|-------------------------------------|
-| `/sleep` | `vote2sleep.use` | Cast a sleep vote                   |
-| `/sleep status` | `vote2sleep.use` | View current vote status            |
-| `/sleep enable` | `vote2sleep.admin` | Enable/Disable mod in current world |
-| `/sleep reload` | `vote2sleep.admin` | Reload configuration                |
-| `/sleep help` | `vote2sleep.use` | Show help message                   |
+Aliases: `/sleep`, `/v2s`, `/vote2sleep`, `/sleepvote`, `/nightskip`
 
-**Aliases:** `/v2s`, `/vote2sleep`
+| Command | Permission | Description |
+| --- | --- | --- |
+| `/sleep` / `/sleep vote` | `vote2sleep.use` | Vote to skip night or storm |
+| `/sleep unvote` | `vote2sleep.use` | Remove your vote |
+| `/sleep status [world]` | `vote2sleep.use` | Show current vote status |
+| `/sleep help` | `vote2sleep.use` | Show help message |
+| `/sleep enable [world]` | `vote2sleep.enable` | Enable Vote2Sleep in a world |
+| `/sleep disable [world]` | `vote2sleep.disable` | Disable Vote2Sleep in a world |
+| `/sleep reload` | `vote2sleep.reload` | Reload config, messages, and database |
+| `/sleep stats` | `vote2sleep.stats` | Show mod stats and TPS |
+| `/sleep debug [player]` | `vote2sleep.admin` | Inspect hooks, AFK, FakePlayer, vanish & vote state |
+| `/sleep cancel [world]` | `vote2sleep.cancel` | Cancel active votes |
+| `/sleep force [world]` | `vote2sleep.force` | Force skip night or storm |
+| `/sleep config <setting> [value]` | `vote2sleep.config` | View or modify supported settings |
+| `/sleep language <lang>` | `vote2sleep.admin` | Switch language (`en`, `pt_br`, `de`, `es`, `fr`, `pl`, or custom) |
 
-## ⚙️ Configuration
+## Permissions
 
-Vote2Sleep uses JSON configuration files located in the `config/vote2sleep/` directory:
+| Permission | Default | Description |
+| --- | --- | --- |
+| `vote2sleep.use` | `true` | Vote, unvote, check status/help, and trigger bed votes |
+| `vote2sleep.exempt` | `false` | Excluded from the eligible voter count |
+| `vote2sleep.enable` | OP 2+ | Enable Vote2Sleep in a world |
+| `vote2sleep.disable` | OP 2+ | Disable Vote2Sleep in a world |
+| `vote2sleep.reload` | OP 2+ | Reload configuration, messages, and database |
+| `vote2sleep.stats` | OP 2+ | View mod statistics and TPS |
+| `vote2sleep.cancel` | OP 2+ | Cancel active sleep votes |
+| `vote2sleep.force` | OP 2+ | Force skip the night or storm |
+| `vote2sleep.config` | OP 2+ | View or modify supported settings |
+| `vote2sleep.admin` / `vote2sleep.*` | OP 2+ | Grants all admin commands (explicit child negation still overrides wildcards) |
 
-### Main Configuration (`vote2sleep.json`)
+## Configuration
 
-```json
-{
-  "language": "en_us",
-  "votePercentage": 0.5,
-  "minimumPlayers": 1,
-  "maximumPlayers": -1,
-  "skipDelaySeconds": 3,
-  "voteTimeoutSeconds": 60,
-  "allowStormSkip": true,
-  "allowNightSkip": true,
-  "resetStatistics": true,
-  "healPlayers": false,
-  "feedPlayers": false,
-  "clearWeather": true,
-  "displaySettings": {
-    "bossBar": {
-      "enabled": true,
-      "color": "BLUE",
-      "style": "PROGRESS"
-    },
-    "actionBar": {
-      "enabled": true
-    },
-    "chat": {
-      "enabled": true
-    },
-    "sounds": {
-      "enabled": true,
-      "voteSound": "minecraft:block.note_block.chime",
-      "skipSound": "minecraft:entity.experience_orb.pickup"
-    },
-    "title": {
-      "enabled": true
-    }
-  },
-  "advancedSettings": {
-    "debugMode": false,
-    "exemptGameModes": [
-      "SPECTATOR",
-      "CREATIVE"
-    ],
-    "exemptPermissions": [
-      "vote2sleep.exempt"
-    ],
-    "bedInteraction": true
-  }
-}
-```
+Files are automatically generated in `config/vote2sleep/`:
+- `config.yml` — Main settings (general, display, effects, dawn animation, AFK detection, advanced)
+- `worlds.yml` — Per-world enablement and vote percentages (namespaced keys like `minecraft:overworld`)
+- `messages_<lang>.yml` — Localized messages
+- `backups/` — Automatic backups created only when schema updates occur
 
-### World Configuration (`worlds.json`)
+## Building from Source
 
-World-specific settings are automatically managed through commands, but can be edited manually:
-
-```json
-{
-  "minecraft:customWorldExample": {
-    "enabled": true,
-    "votePercentage": 0.5,
-    "minimumPlayers": 1,
-    "maximumPlayers": -1,
-    "allowStormSkip": true,
-    "allowNightSkip": true
-  }
-}
-```
-
-## 🔧 Compatibility
-
-### Minecraft Versions
-- **1.16.5** - **1.21.8**
-
-### Mod Loaders
-
-| Loader | Versions | Status |
-|--------|----------|--------|
-| **Fabric** | 1.16+    | ✅ Full Support |
-| **Quilt** | 1.19+    | ✅ Full Support |
-| **Forge** | 1.17+    | ✅ Full Support |
-| **NeoForge** | 1.20+    | ✅ Full Support |
-
-## 🏗️ Development
-
-### Building from Source
+Requirements: JDK 17, 21, and 25 (Gradle toolchains resolve them automatically if missing).
 
 ```bash
-# Clone repository
-git clone https://github.com/K1ritoz/Vote2SleepMod.git
-cd Vote2Sleep
+# Run pure Java core unit tests + build shaded core JAR
+./gradlew :core:test :core:shadowJar
 
-# Build all platforms
-./gradlew buildAll
+# Build a specific target
+./gradlew :1.21.1-fabric:build
+./gradlew :26.1.2-neoforge:build
 
-# Build specific platform
-./gradlew :fabric:1.21:build
+# Collect all built production JARs into build/libs/
+./gradlew :collectJars
 ```
 
-### Project Structure
+> **Note:** On machines running Gradle with high parallelism, the very first artifact decompilation for `1.20.4-neoforge` is smoother with `--max-workers=4`.
 
-```
-Vote2Sleep/
-├── common/               # Shared logic
-├── fabric/1.16           # Fabric 1.16.5
-├── fabric/1.17           # Fabric 1.17.1
-├── fabric/1.18           # Fabric 1.18.2
-├── fabric/1.19           # Fabric 1.19.4
-├── fabric/1.20           # Fabric 1.20.4
-├── fabric/1.21           # Fabric 1.21.4
-├── quilt/1.19            # Quilt 1.19+
-├── quilt/1.20            # Quilt 1.20+
-├── quilt/1.21            # Quilt 1.21+
-├── forge/1.17            # Forge 1.17.1
-├── forge/1.18            # Forge 1.18.2
-├── forge/1.19            # Forge 1.19.4
-├── forge/1.20            # Forge 1.20.4
-├── forge/1.21            # Forge 1.21.4
-├── neoforge/1.20         # NeoForge 1.20.4
-└── neoforge/1.21         # NeoForge 1.21.4
+## Automated Dedicated Server Verification
+
+`scripts/verify-servers.ps1` downloads/caches official Fabric, NeoForge, and Forge dedicated server installers into `.test-servers/`, installs the actual production JARs from `build/libs/`, launches servers with `-Dvote2sleep.selftest=true --nogui`, validates runtime behavior and generated YAML files, and writes `build/reports/compatibility-matrix.md`.
+
+```powershell
+# Verify all built JARs (up to 6 servers concurrently)
+./scripts/verify-servers.ps1 -MaxParallel 6
+
+# Verify specific targets
+./scripts/verify-servers.ps1 -Targets "1.21.1-fabric","26.1.2-neoforge"
 ```
 
-### API Usage
+## Architecture
 
-Vote2Sleep provides a comprehensive API for other mods:
+- `:core` — Pure Java 17 engine (zero Minecraft dependencies), unit-tested with JUnit 5; SnakeYAML 2.3 is shaded & relocated to `com.github.k1ritoz.vote2sleep.lib.snakeyaml`.
+- `src/` — Shared Stonecutter-preprocessed Minecraft server adapter + thin loader entrypoints (`Vote2SleepFabric`, `Vote2SleepNeoForge`, `Vote2SleepForge`).
+- `versions/` — Per-target `gradle.properties` definitions for all 27 builds.
+- `scripts/verify-servers.ps1` — Parallel dedicated-server self-test harness.
 
-```java
-// Get the Vote2Sleep API instance
-Vote2SleepAPI api = Vote2SleepAPI.getInstance();
+## License
 
-// Check if the API is initialized
-if (!api.isInitialized()) {
-        System.out.println("Vote2Sleep is not initialized yet!");
-}
-
-// Check voting status for a world
-Map<String, Integer> voteStatus = api.getVoteStatus(worldObject);
-int currentVotes = voteStatus.get("current");   // Number of current votes
-int requiredVotes = voteStatus.get("required"); // Number of votes required
-
-// Check if a player has voted
-boolean hasVoted = api.hasPlayerVoted(playerObject);
-
-// Start a sleep vote programmatically
-boolean voteStarted = api.startSleepVote(playerObject, worldObject);
-
-// Remove a player's vote programmatically
-api.removeSleepVote(playerObject, worldObject);
-
-// Clear all votes in a specific world
-api.clearVotes(worldObject);
-
-// Register a custom vote event handler
-api.registerVoteEventHandler(event -> {
-        System.out.println(event.getPlayerName() + " voted to skip the night!");
-        });
-```
-
-## 🎯 How It Works
-
-1. **Player enters bed** → Automatic vote casting (if enabled world)
-2. **Vote requirements met** → Countdown begins (configurable delay)
-3. **Night skip executed** → World time advances, weather clears, effects play
-4. **Player benefits applied** → Healing, feeding, phantom timer reset (if enabled)
-
-### Vote Requirements
-
-The number of required votes is calculated as:
-```
-required = ceil(eligible_players × vote_percentage)
-required = max(required, minimum_players)
-required = min(required, maximum_players) // if max > 0
-```
-
-Where `eligible_players` excludes:
-- Players in exempt game modes (SPECTATOR, CREATIVE by default)
-- Players with exempt permissions
-
-## 🌟 Advanced Features
-
-### Multi-World Configuration
-
-Each world can have individual settings:
-- Vote percentage requirements
-- Enabled/disabled status
-
-### Visual Effects
-
-- **Boss Bar**: Shows vote progress to all players
-- **Titles**: Dramatic night skip announcements
-- **Particles**: Happy villager particles on vote, end rod particles on skip
-- **Action Bar**: Real-time vote updates
-- **Lightning**: Visual-only lightning effects during skip
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**Q: Votes aren't working**
-- Ensure the world is enabled: `/sleep enable`
-- Check if it's night time or stormy
-- Verify player isn't exempt (gamemode/permissions)
-
-**Q: Boss bar not showing**
-- Check `display.boss_bar.enabled` in config
-- Ensure players are in the same world as voters
-
-**Q: Mod not loading**
-- Verify correct mod loader and Minecraft version
-- Check for conflicting mods
-- Review server logs for errors
-
-**Q: Commands not working**
-- Check player has required permissions
-- Verify command syntax with `/sleep help`
-
-### Debug Mode
-
-Enable debug mode in config for detailed logging:
-```json
-{
-  "advanced": {
-    "debug_mode": true
-  }
-}
-```
-
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
-
-### Development Setup
-
-1. **Fork** the repository
-2. **Clone** your fork
-3. **Create** a feature branch
-4. **Make** your changes
-5. **Test** across platforms
-6. **Submit** a pull request
-
-### Code Style
-
-- Use Java 17 features where appropriate
-- Follow existing code style and structure
-- Add comprehensive JavaDoc comments
-- Write platform-agnostic code in `common/`
-- Platform-specific code in respective modules
-
-## 🔐 Permissions
-
-### Default Permissions
-
-| Permission          | Default | Description                           |
-|---------------------|--------|---------------------------------------|
-| `vote2sleep.use`    | `true` | Basic voting commands                 |
-| `vote2sleep.admin`  | `op`   | Admin commands (enable/disable/reload) |
-| `vote2sleep.status` | `true` | View status                           |
-| `vote2sleep.cancel` | `op`   | Cancel votes                          |
-| `vote2sleep.reload`  | `op`   | Reload configuration                  |
-| `vote2sleep.exempt` | `false` | Exempt from voting requirements       |
-| `vote2sleep.help`   | `true` | View help message                     |
-
-## 🌐 Internationalization
-
-Currently supported languages:
-- **English** (en)
-- **Portuguese (Brazil)** (pt_br)
-- **Spanish** (es_es)
-
-More languages planned! Contributions welcome for translations.
-
-## 📄 License
-
-This project is licensed under the GPL v3 License - see the [LICENSE](LICENSE) file for details.
-
-## 📞 Support
-
-- **GitHub Issues**: [Report bugs](https://github.com/K1ritoz/Vote2SleepMod/issues)
-- **Modrinth**: [Project page](https://modrinth.com/mod/vote2sleep-mod)
-
----
-
-**Made with ❤️ for the Minecraft community**
+Licensed under the [GNU General Public License v3.0](LICENSE.txt).
