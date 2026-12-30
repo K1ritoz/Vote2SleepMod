@@ -63,6 +63,13 @@ $workerScript = {
     $ErrorActionPreference = "Stop"
 
     function Get-JavaExe([int]$Version) {
+        foreach ($envName in @("JAVA_HOME_${Version}_X64", "JAVA_HOME_${Version}_ARM64", "JDK_${Version}_HOME", "JAVA_${Version}_HOME")) {
+            $envDir = [Environment]::GetEnvironmentVariable($envName)
+            if ($envDir) {
+                $envExe = Join-Path $envDir "bin\java.exe"
+                if (Test-Path $envExe) { return $envExe }
+            }
+        }
         $candidates = @{
             17 = @("C:\Program Files\Java\jdk-17\bin\java.exe")
             21 = @("C:\Program Files\Java\jdk-21.0.12.1\bin\java.exe")
@@ -71,12 +78,26 @@ $workerScript = {
         foreach ($p in $candidates[$Version]) {
             if (Test-Path $p) { return $p }
         }
+        $hostedCache = "C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk"
+        if (Test-Path $hostedCache) {
+            $foundHosted = Get-ChildItem $hostedCache -Directory -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -match "^$Version(\.|$)" } |
+                Sort-Object Name -Descending |
+                ForEach-Object { Join-Path $_.FullName "x64\bin\java.exe" } |
+                Where-Object { Test-Path $_ } |
+                Select-Object -First 1
+            if ($foundHosted) { return $foundHosted }
+        }
         $found = Get-ChildItem "C:\Program Files\Java","C:\Program Files\Eclipse Adoptium","$env:USERPROFILE\.jdks" -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -match "(^|[-_])$Version([\.-]|$)" } |
             ForEach-Object { Join-Path $_.FullName "bin\java.exe" } |
             Where-Object { Test-Path $_ } |
             Select-Object -First 1
         if ($found) { return $found }
+        if ($env:JAVA_HOME) {
+            $fallback = Join-Path $env:JAVA_HOME "bin\java.exe"
+            if (Test-Path $fallback) { return $fallback }
+        }
         throw "JDK $Version not found on this machine."
     }
 
